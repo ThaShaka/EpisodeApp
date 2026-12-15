@@ -22,11 +22,23 @@ public static class TvUtilities
         episodes[j] = temp;
     }
 
+    public static Episode[] LoadEpisodesFromFile(string fileName)
+    {
+        string[] episodesInputs = File.ReadAllLines(fileName);
+        Episode[] episodes = new Episode[episodesInputs.Length];
+        for (int i = 0; i < episodes.Length; i++)
+        {
+            episodes[i] = Parse(episodesInputs[i]);
+        }
+ 
+        return episodes;
+    }
+
     public static Episode Parse(string episodeInput)
     {
         //10,70.18,9.85,11,00:45:00,Pilot
         int lastPos = 0, viewers = 0, epNum = 0, field = 1;
-        double totalScore = 0, highestScore = 0;
+        decimal totalScore = 0, highestScore = 0;
         TimeSpan epLength = TimeSpan.Zero;
         string name = "";
         for (int i = 0; i < episodeInput.Length; i++)
@@ -39,10 +51,10 @@ public static class TvUtilities
                         viewers = Int32.Parse(episodeInput[lastPos..i]);
                         break;
                     case 2:
-                        totalScore = Double.Parse(episodeInput[lastPos..i]);
+                        totalScore = Decimal.Parse(episodeInput[lastPos..i]);
                         break;
                     case 3:
-                        highestScore = Double.Parse(episodeInput[lastPos..i]);
+                        highestScore = Decimal.Parse(episodeInput[lastPos..i]);
                         break;
                     case 4:
                         epNum = Int32.Parse(episodeInput[lastPos..i]);
@@ -65,8 +77,8 @@ public static class TvUtilities
 
     }
 
-    public static double GenerateRandomScore(Random generator)
+    public static decimal GenerateRandomScore(Random generator)
     {
-        return generator.Next(0, 101) / 10.0;
+        return generator.Next(0, 101) / 10.0m;
     }
 }

@@ -3,8 +3,8 @@
 public class Episode
 {
     private int viewers;
-    private double totalScoreSum;
-    private double highestScore;
+    private decimal totalScoreSum;
+    private decimal highestScore;
     private Description description;
 
     public Episode()
@@ -16,7 +16,7 @@ public class Episode
     }
 
 
-    public Episode(int viewers, double totalScoreSum, double highestScore, Description description)
+    public Episode(int viewers, decimal totalScoreSum, decimal highestScore, Description description)
     {
         this.viewers = viewers;
         this.totalScoreSum = totalScoreSum;
@@ -24,29 +24,31 @@ public class Episode
         this.description = description;
     }
 
-    public void AddView(double score)
+    public void AddView(decimal score)
     {
         viewers++;
         totalScoreSum += score;
         highestScore = Math.Max(highestScore, score);
     }
 
-    public double GetAverageScore()
+    public decimal GetAverageScore()
     {
-        if (viewers == 0) return 0.0;
+        if (viewers == 0) return 0.0m;
         return totalScoreSum / viewers;
     }
 
-    public double GetViewerCount()
+    public int GetViewerCount()
     {
         return viewers;
 
     }
 
-    public double GetMaxScore()
+    public decimal GetMaxScore()
     {
         return highestScore;
     }
+
+    public TimeSpan GetEpisodeLength() => description.EpisodeLength;
 
     public static bool operator >(Episode e1, Episode e2)
     {
@@ -77,7 +79,6 @@ public class Episode
     {
         return
             $"{viewers},{totalScoreSum},{highestScore},{description.EpisodeNumber},{description.EpisodeLength},{description.EpisodeTitle}";
-
     }
 }
     

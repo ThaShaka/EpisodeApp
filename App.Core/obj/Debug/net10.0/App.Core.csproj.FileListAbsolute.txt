@@ -9,3 +9,4 @@
 /home/karlo/RiderProjects/EpisodeApp/App.Core/obj/Debug/net10.0/refint/App.Core.dll
 /home/karlo/RiderProjects/EpisodeApp/App.Core/obj/Debug/net10.0/App.Core.pdb
 /home/karlo/RiderProjects/EpisodeApp/App.Core/obj/Debug/net10.0/ref/App.Core.dll
+/home/karlo/RiderProjects/EpisodeApp/App.Core/obj/Debug/net10.0/App.Core.sourcelink.json

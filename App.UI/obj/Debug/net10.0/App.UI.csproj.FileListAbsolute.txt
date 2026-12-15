@@ -16,3 +16,4 @@
 /home/karlo/RiderProjects/EpisodeApp/App.UI/obj/Debug/net10.0/App.UI.pdb
 /home/karlo/RiderProjects/EpisodeApp/App.UI/obj/Debug/net10.0/App.UI.genruntimeconfig.cache
 /home/karlo/RiderProjects/EpisodeApp/App.UI/obj/Debug/net10.0/ref/App.UI.dll
+/home/karlo/RiderProjects/EpisodeApp/App.UI/obj/Debug/net10.0/App.UI.sourcelink.json

@@ -2,28 +2,32 @@
 using App.Core;
 class Program
 {
+    private static Random generator = new Random();
     static void Main(string[] args)
     {
-        Description description = new Description(1, TimeSpan.FromMinutes(45), "Pilot");
-        Console.WriteLine(description);
-        Episode episode = new Episode(10, 88.64, 9.78, description);
-        Console.WriteLine(episode);
-
         string fileName = "shows.tv";
-        string[] episodesInputs = File.ReadAllLines(fileName);
-        Episode[] episodes = new Episode[episodesInputs.Length];
-        for (int i = 0; i < episodes.Length; i++)
-        {
-            episodes[i] = TvUtilities.Parse(episodesInputs[i]);
-        }
+        string outputFileName = "storage.tv";
 
-        Console.WriteLine("Episodes:");
-        Console.WriteLine(string.Join<Episode>(Environment.NewLine, episodes));
-        TvUtilities.Sort(episodes);
-        Console.WriteLine("Sorted episodes:");
-        string sortedEpisodesOutput = string.Join<Episode>(Environment.NewLine, episodes);
-        Console.WriteLine(sortedEpisodesOutput);
-        File.WriteAllText("sorted.tv", sortedEpisodesOutput);
+        IPrinter printer = new ConsolePrinter();
+        printer.Print($"Reading data from file {fileName}");
+	
+
+        Episode[] episodes = TvUtilities.LoadEpisodesFromFile(fileName);
+        Season season = new Season(1, episodes);
+
+        printer.Print($"Good season? Total viewers: {season.GetTotalViewers()}");
+        printer.Print($"Watch whole season? Ends at: {season.GetBingeEnd()}");
+        
+        printer.Print(season.ToString());
+        for (int i = 0; i < season.Length; i++)
+        {
+            season[i].AddView(TvUtilities.GenerateRandomScore(generator));
+        }
+        printer.Print(season.ToString());
+
+        printer = new FilePrinter(outputFileName);
+        printer.Print(season.ToString());	
+
 
     }
     
